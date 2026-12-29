@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
+<title><data:blog.pageTitle/></title>
+<b:include data='blog' name='all-head-content'/>
+<b:skin><![CDATA[
+/* Studio Anaar landing — test theme. Built build_theme.py. */
+/* Studio Anaar landing — local test build (28 Dec 2026).
+   Desktop reference viewport 1470×840: all desktop dimensions are in --u (1u = 1 reference px).
+   Fonts are LABELLED SUBSTITUTES: EB Garamond for Jannon 10 Pro / Quattrocento Bold / FAIRE Octave / Kelvinch,
+   Arimo for KMR Waldenburg. Licensed webfonts not embedded.
+   Phone / tablet / short landscape layout (compact block at the end) is a PROPOSAL; all 20 source views are desktop. */
+@font-face{font-family:"Serif Sub";src:url("https://raw.githubusercontent.com/annxdge/studioaland/main/assets/fonts/EBGaramond-400-normal.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Serif Sub";src:url("https://raw.githubusercontent.com/annxdge/studioaland/main/assets/fonts/EBGaramond-400-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Sans Sub";src:url("https://raw.githubusercontent.com/annxdge/studioaland/main/assets/fonts/Arimo-var.woff2") format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --u:min(100vw/1470, 100vh/840);
+  --serif:"Serif Sub","EB Garamond",Garamond,"Times New Roman",serif;
+  --sans:"Sans Sub",Arimo,"Helvetica Neue",Arial,sans-serif;
+  --ink:#272424; --mid:#545454; --soft:#737373; --light:#f8f8f5; --panel-ink:#4b4b4b; --active:#b4b4b4;
+  --fs:max(10.8px, calc(12.4*var(--u)));          /* edge text */
+  --fsp:max(10.8px, calc(12.7*var(--u)));     /* panel text */
+  --fsh:max(9.5px, calc(9.333*var(--u)));       /* group headings, hours */
+  --c-brand:var(--ink); --c-top:var(--mid); --c-foot:var(--soft); --c-legal:var(--soft);
+  /* geometry of the shared frame (art and panel) */
+  --ft:calc(50vh - 299.5*var(--u));              /* top of frame; equals 120.46u at 1470×840 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:#fff}
+body{height:100%;min-height:100dvh;background:#fff;color:var(--ink);font-family:var(--serif);overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-80px;z-index:60;background:#fff;color:#000;padding:10px 14px;font:14px var(--sans)}
+.skip:focus{top:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+a:not([href]),.is-inert{cursor:default}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+
+/* ---------- backgrounds ---------- */
+.bgs{position:fixed;inset:0;z-index:0;display:none;background:#f6f5ef}
+body[data-view="info"] .bgs{display:block}
+.bg{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.bg.is-on{visibility:visible}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+.bg img.grid{object-fit:fill}                 /* 105-unit grid follows the full-bleed layer */
+.bg img.veil{opacity:.11}                     /* 19: overlay texture at 11 % */
+
+/* ---------- edge text ---------- */
+.edge{position:fixed;z-index:5;pointer-events:none}
+.edge > *{pointer-events:auto;position:absolute;white-space:nowrap}
+.edge--top{left:0;right:0;top:0;height:0}
+.edge--bottom{left:0;right:0;bottom:0;height:0}
+.brand{left:calc(20.5*var(--u));top:calc(18.7*var(--u));font:700 max(10.5px,calc(11.794*var(--u)))/1.2 var(--sans);color:var(--c-brand)}
+.tag{left:50%;top:calc(19.4*var(--u));transform:translateX(-50%);font-size:max(10.5px,calc(12.267*var(--u)));line-height:1.2;color:var(--c-top)}
+.plus{color:inherit;white-space:nowrap;padding:.15em .1em;margin:-.15em -.1em}
+.inq{left:50%;top:calc(39.5*var(--u));transform:translateX(-50%);font:700 max(10px,calc(11.733*var(--u)))/1.2 var(--sans);color:var(--c-top)}
+.edit{right:calc(19.8*var(--u));top:calc(19.1*var(--u));font-size:var(--fs);line-height:1.2;color:var(--c-top)}
+.contact{left:calc(20.5*var(--u));bottom:calc(17.7*var(--u));font-size:var(--fs);line-height:1.2;color:var(--c-foot)}
+.house{right:calc(19.8*var(--u));bottom:calc(17.7*var(--u));font-size:var(--fs);line-height:1.2;color:var(--c-foot)}
+.legal{left:50%;bottom:calc(22.2*var(--u));transform:translateX(-50%);text-align:center;font-size:max(10.5px,calc(11.935*var(--u)));line-height:1.2;color:var(--c-legal)}
+a[href]:hover,.plus:hover{font-style:italic}   /* hover treatment inferred from the italic active state; unconfirmed */
+
+body[data-view="info"]{--c-brand:var(--light);--c-top:var(--light);--c-foot:var(--light);--c-legal:var(--light)}
+body[data-view="info"] .inq{display:none}
+body[data-view="info"] .brand{font-size:max(10px,calc(10.667*var(--u)))}
+body[data-view="info"][data-state="14"]{--c-foot:var(--panel-ink);--c-legal:var(--panel-ink)}
+
+/* ---------- opening ---------- */
+.stage{position:fixed;inset:0;z-index:2;pointer-events:none}
+.art{pointer-events:auto;position:absolute;left:50%;top:var(--ft);transform:translateX(-50%);
+  width:calc(465.5*var(--u));height:calc(581.87*var(--u));background:#fff;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;visibility:hidden;user-select:none;-webkit-user-drag:none}
+.art img.is-on{visibility:visible}
+body[data-view="info"] .art{visibility:hidden}
+.cue{position:absolute;left:0;right:0;top:calc(100% + 9*var(--u));text-align:center;font-family:var(--sans);font-size:max(9.5px,calc(9.333*var(--u)));letter-spacing:.06em;text-transform:uppercase;color:var(--soft);opacity:0;transition:opacity .15s;pointer-events:none}
+.art:hover .cue,.art:focus-visible .cue,.art[data-cue] .cue{opacity:1}
+.art:focus-visible{outline-offset:6px}
+
+/* ---------- panel ---------- */
+.panel{pointer-events:auto;position:absolute;left:50%;top:var(--ft);transform:translateX(-50%);
+  width:calc(459*var(--u));height:calc(581.87*var(--u));padding:calc(18.6*var(--u)) calc(18*var(--u)) 0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
+  color:var(--panel-ink);font-size:var(--fsp);
+  background:linear-gradient(rgba(255,255,255,.61),rgba(255,255,255,.61)),url("https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/paper.png") calc(-208*var(--u)) 0/calc(875*var(--u)) calc(581.87*var(--u)) no-repeat,#f6f5ef}
+.panel[hidden]{display:none}
+.intro{display:flex;flex-direction:column;min-height:calc(191.2*var(--u))}
+.intro p{font-size:var(--fsp);line-height:calc(14*var(--u));margin:0 0 calc(14*var(--u));max-width:calc(423*var(--u))}
+.intro .more{margin:auto 0 calc(25.5*var(--u))}
+.grp{display:grid;grid-template-columns:minmax(0,calc(179.8*var(--u))) calc(60*var(--u)) minmax(0,1fr);align-items:start}
+.grp h2{grid-column:1;font:400 var(--fsh)/1.34 var(--sans);letter-spacing:.02em;margin-top:calc(.9*var(--u))}
+.rows{display:contents;list-style:none}
+.rows li{display:contents}
+.n{grid-column:2;text-align:right;letter-spacing:.14em;line-height:calc(17.17*var(--u));padding-right:calc(-.14em);font-variant-numeric:lining-nums}
+.svc,.lnk{grid-column:3;display:block;line-height:calc(17.17*var(--u));padding-left:calc(29.2*var(--u));text-align:left;white-space:normal;justify-self:start}
+.svc{padding-block:0}
+.svc.is-active{color:var(--active);font-style:italic}
+a.lnk[href]:hover{font-style:italic}
+.grp--1{margin-top:0}
+.grp--2{margin-top:calc(24.4*var(--u))}
+.grp--3{margin-top:calc(41.3*var(--u))}
+.grp--4{margin-top:calc(19.2*var(--u))}
+.grp--3 h2{margin-top:calc(4.6*var(--u))}.grp--4 h2{margin-top:calc(3.4*var(--u))}
+.hours{margin-top:calc(29.7*var(--u));text-align:center;white-space:pre-wrap;font:400 var(--fsh)/1.34 var(--sans);padding-bottom:calc(2*var(--u))}
+
+/* ---------- compact: phones, tablets, short landscape (PROPOSAL, not designed) ---------- */
+@media (max-width:1100px),(max-height:600px){
+  :root{--m:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));--fs:12px;--fsp:14px;--fsh:10.5px}
+  html,body{height:100dvh}
+  body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .edge{position:static;pointer-events:auto;display:grid;padding:0 var(--m)}
+  .edge > *{position:static;transform:none;white-space:normal}
+  .edge--top{grid-row:1;grid-template-columns:1fr auto;padding-top:12px;gap:0 12px;height:auto}
+  .edge--bottom{grid-row:3;grid-template-columns:1fr auto;padding-bottom:10px;height:auto;row-gap:2px}
+  .brand{font-size:12px;align-self:center;padding:8px 0}
+  .brand{grid-row:1;grid-column:1}
+  .edit{grid-row:1;grid-column:2;justify-self:end;font-size:var(--fs);padding:8px 0;align-self:center}
+  .tag{grid-column:1/-1;text-align:center;font-size:var(--fs);margin-top:-2px}
+  .plus{padding:12px 10px;margin:-12px -6px}
+  .inq{grid-column:1/-1;justify-self:center;font-size:11px;padding:6px 0 2px}
+  .stage{position:static;grid-row:2;pointer-events:auto;container-type:size;position:relative;min-height:0}
+  .art{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% - 9px));
+    width:min(calc(100cqw - 2*var(--m)),calc((100cqh - 26px)*.8));height:auto;aspect-ratio:4/5}
+  .cue{top:calc(100% + 6px);font-size:10px}
+  .panel{position:absolute;left:var(--m);right:var(--m);top:6px;bottom:6px;transform:none;width:auto;height:auto;max-width:520px;margin-inline:auto;
+    padding:20px 18px 0;background-size:auto,cover,auto;background-position:0 0,center,0 0}
+  .intro{min-height:0}
+  .intro p{max-width:none;line-height:1.3;margin-bottom:12px}
+  .intro .more{margin:-2px 0 0 !important;padding:6px 0}
+  .n,.svc,.lnk{line-height:1.4}
+  .grp{grid-template-columns:34px minmax(0,1fr);margin-top:26px !important;column-gap:0}
+  .grp h2{grid-column:1/-1;margin:0 0 6px !important;font-size:var(--fsh)}
+  .n{grid-column:1;text-align:left;padding-right:0;line-height:1.4;min-height:44px;display:flex;align-items:center;letter-spacing:.1em}
+  .svc,.lnk{grid-column:2;padding-left:0;min-height:44px;display:flex;align-items:center;justify-self:stretch}
+  .svc,.lnk,.n{margin:0}
+  .rows li{display:contents}
+  .hours{margin-top:30px;padding-bottom:24px}
+  .legal{grid-column:1/-1;grid-row:2;justify-self:center;font-size:11px;padding:4px 0}
+  .contact,.house{font-size:var(--fs);padding:8px 0;align-self:center}
+  .house{justify-self:end}
+}
+@media (max-width:360px){.legal{font-size:10.5px}.tag{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media (forced-colors:active){.svc.is-active{text-decoration:underline}}
+
+body.sa-other{display:block !important;height:auto;min-height:100vh;overflow:auto !important;padding:24px;font-size:16px;line-height:1.5}
+body.sa-other .post-title{font-weight:400}
+
+]]></b:skin>
+</head>
+<body expr:class='data:view.isHomepage ? "sa-home" : "sa-other"'>
+<b:if cond='data:view.isHomepage'>
+
+<a class="skip" href="#art">Skip to portfolio</a>
+
+
+<div class="bgs" id="bgs" aria-hidden="true">
+  <div class="bg is-on" data-state="11" style="--pos:50% 50%;--pos-m:42% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/11.webp" alt=""/></div>
+  <div class="bg" data-state="12" style="--pos:50% 50%;--pos-m:74% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/12.webp" alt=""/></div>
+  <div class="bg" data-state="13" style="--pos:50% 50%;--pos-m:50% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/13.webp" alt=""/></div>
+  <div class="bg" data-state="14" style="--pos:50% 50%;--pos-m:50% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/14.webp" alt=""/></div>
+  <div class="bg" data-state="15" style="--pos:50% 50%;--pos-m:60% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/15.webp" alt=""/></div>
+  <div class="bg" data-state="16" style="--pos:50% 50%;--pos-m:28% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/16.webp" alt=""/><img class="grid" data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/16-grid.svg" alt=""/></div>
+  <div class="bg" data-state="17" style="--pos:50% 50%;--pos-m:50% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/17-poster.jpg" alt=""/></div>
+  <div class="bg" data-state="18" style="--pos:50% 41.6%;--pos-m:50% 41.6%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/18.webp" alt=""/></div>
+  <div class="bg" data-state="19" style="--pos:50% 50%;--pos-m:50% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/19-poster.jpg" alt=""/><img class="veil" data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/19-overlay.webp" alt=""/></div>
+  <div class="bg" data-state="20" style="--pos:50% 50%;--pos-m:50% 50%"><img data-src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/panel/20.webp" alt=""/></div>
+</div>
+
+<header class="edge edge--top">
+  <a class="brand" href="./">STUDIO ANAAR</a>
+  <p class="tag">Multidisciplinary studio founded by Ana Degenaar <button class="plus" id="plus" type="button" aria-expanded="false" aria-controls="info" aria-label="Open studio information">(&#8201;+&#8201;)</button></p>
+  <a class="inq" href="mailto:office@studioanaar.com">PROJECT INQUIRIES</a>
+  <a class="edit" data-link="edit">The Edit</a>
+</header>
+
+<main class="stage" id="stage">
+  <h1 class="sr">Studio Anaar</h1>
+  <button class="art" id="art" type="button" aria-pressed="false" aria-label="Play portfolio sequence of ten artworks">
+    <img src="https://raw.githubusercontent.com/annxdge/studioaland/main/assets/opening/01.webp" width="648" height="810" alt="" class="is-on" data-i="0" fetchpriority="high" decoding="async"/>
+    <span class="cue" id="cue" aria-hidden="true">Pause</span>
+  </button>
+
+  <section class="panel" id="info" aria-label="About Studio Anaar" hidden='hidden'>
+    <div class="intro">
+      <p>Studio Anaar is a woman-led, multidisciplinary creative practice working across graphic design, web design and editorial. Bringing together strategic thinking, visual research and a sensitivity to space, the studio explores the relationship between identity, form, function and culture. Working internationally in English, Spanish and Portuguese.</p>
+      <p>The Edit is an independent publication by Ana Degenaar exploring design, architecture, interiors, art, cinema and contemporary culture. A collection of considered perspectives, visual discoveries and observations on the things that shape how we live, create and see the world.</p>
+      <p class="more"><a data-link="readmore">(Read More)</a></p>
+    </div>
+
+    <section class="grp grp--1" aria-labelledby="h1">
+      <h2 id="h1">CREATIVE SERVICES</h2>
+      <ol class="rows" role="list" id="svc-creative">
+        <li><span class="n" aria-hidden="true">01</span><button type="button" class="svc" data-state="12" aria-pressed="false">Creative Direction</button></li>
+        <li><span class="n" aria-hidden="true">02</span><button type="button" class="svc" data-state="13" aria-pressed="false">Brand identity</button></li>
+        <li><span class="n" aria-hidden="true">03</span><button type="button" class="svc" data-state="14" aria-pressed="false">Website Design</button></li>
+        <li><span class="n" aria-hidden="true">04</span><button type="button" class="svc" data-state="15" aria-pressed="false">Editorial Articles</button></li>
+      </ol>
+    </section>
+    <section class="grp grp--2" aria-labelledby="h2">
+      <h2 id="h2">DIGITAL SERVICES</h2>
+      <ol class="rows" role="list">
+        <li><span class="n" aria-hidden="true">01</span><button type="button" class="svc" data-state="16" aria-pressed="false">Websites and Apps</button></li>
+        <li><span class="n" aria-hidden="true">02</span><button type="button" class="svc" data-state="17" aria-pressed="false">Web development</button></li>
+        <li><span class="n" aria-hidden="true">03</span><button type="button" class="svc" data-state="18" aria-pressed="false">E-commerce</button></li>
+        <li><span class="n" aria-hidden="true">04</span><button type="button" class="svc" data-state="19" aria-pressed="false">Video and image Editing</button></li>
+        <li><span class="n" aria-hidden="true">05</span><button type="button" class="svc" data-state="20" aria-pressed="false">Technical consultation</button></li>
+      </ol>
+    </section>
+    <section class="grp grp--3" aria-labelledby="h3">
+      <h2 id="h3">CONTACT</h2>
+      <ol class="rows" role="list">
+        <li><span class="n" aria-hidden="true">01</span><a class="lnk" href="mailto:office@studioanaar.com">office@studioanaar.com</a></li>
+        <li><span class="n" aria-hidden="true">02</span><span class="lnk is-inert">Start a Chat</span></li>
+      </ol>
+    </section>
+    <section class="grp grp--4" aria-labelledby="h4">
+      <h2 id="h4">JOIN OR READ</h2>
+      <ol class="rows" role="list">
+        <li><span class="n" aria-hidden="true">01</span><a class="lnk" data-link="edit">The Edit</a></li>
+        <li><span class="n" aria-hidden="true">02</span><a class="lnk" data-link="journal">Journal</a></li>
+      </ol>
+    </section>
+    <p class="hours">HOURS:      MON — FRI 9:00 / 5:00</p>
+  </section>
+</main>
+
+<footer class="edge edge--bottom">
+  <a class="contact" href="mailto:office@studioanaar.com">Contact Us</a>
+  <p class="legal">© All Rights Reserved<br/>Further information can be requested via email</p>
+  <a class="house" data-link="inhouse">In house design</a>
+</footer>
+
+
+<script type='text/javascript'>
+//<![CDATA[
+/* Studio Anaar landing — test build. No network calls beyond local assets, no analytics, no forms. */
+(function () {
+  'use strict';
+
+  /* ---- single place for the cadence (ms per artwork) ---- */
+  var FRAME_MS = 500;
+  var FRAME_FILES = ['01','02','03','04','05','06','07','08','09','10'].map(function (n) { return 'https://raw.githubusercontent.com/annxdge/studioaland/main/assets/opening/' + n + '.webp'; });
+
+  /* ---- destinations. Empty = unresolved: rendered as plain text. Fill in once verified. ---- */
+  var LINKS = { edit: '', journal: '', readmore: '', inhouse: '' };
+
+  var body = document.body;
+  var art = document.getElementById('art');
+  var cue = document.getElementById('cue');
+  var plus = document.getElementById('plus');
+  var info = document.getElementById('info');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* resolved links only */
+  Object.keys(LINKS).forEach(function (k) {
+    if (!LINKS[k]) return;
+    [].forEach.call(document.querySelectorAll('[data-link="' + k + '"]'), function (a) { a.setAttribute('href', LINKS[k]); });
+  });
+
+  /* ================= opening loop ================= */
+  var imgs = new Array(FRAME_FILES.length);   // <img> per frame
+  var status = new Array(FRAME_FILES.length); // 'loading' | 'ready' | 'failed'
+  var cur = 0;
+  var userPaused = reduce.matches;            // reduced motion: hold 01 until the visitor opts in
+  var timer = null, nextAt = 0;
+
+  imgs[0] = art.querySelector('img');
+  status[0] = 'loading';
+  function ready0() { status[0] = 'ready'; }
+  if (imgs[0].complete && imgs[0].naturalWidth) ready0();
+  else { imgs[0].addEventListener('load', ready0); imgs[0].addEventListener('error', function () { status[0] = 'failed'; }); }
+
+  function loadFrame(i) {
+    return new Promise(function (resolve) {
+      var im = new Image();
+      im.alt = ''; im.width = 648; im.height = 810; im.decoding = 'async'; im.dataset.i = i;
+      im.setAttribute('aria-hidden', 'true');
+      status[i] = 'loading';
+      im.onerror = function () { status[i] = 'failed'; resolve(); };
+      im.onload = function () {
+        var done = function () { imgs[i] = im; art.insertBefore(im, cue); status[i] = 'ready'; resolve(); };
+        if (im.decode) im.decode().then(done, done); else done();
+      };
+      im.src = FRAME_FILES[i];
+    });
+  }
+  // 02 first, then the rest in order, one at a time
+  (function chain(i) {
+    if (i >= FRAME_FILES.length) { idle(preloadPanel); return; }
+    loadFrame(i).then(function () { chain(i + 1); });
+  })(1);
+
+  function show(i) {
+    if (i === cur) return;
+    imgs[i].classList.add('is-on');           // new frame painted first, then the old one removed: no blank frame
+    imgs[cur].classList.remove('is-on');
+    cur = i;
+  }
+  function advance() {
+    var n = FRAME_FILES.length;
+    for (var step = 1; step <= n; step++) {
+      var j = (cur + step) % n;
+      if (status[j] === 'failed') continue;   // skip failed files
+      if (status[j] === 'ready') { if (j !== cur) show(j); return; }
+      return;                                  // next one still loading: hold the current frame
+    }
+  }
+  function playing() {
+    return !userPaused && !document.hidden && body.dataset.view !== 'info';
+  }
+  function stopTimer() { if (timer !== null) { clearTimeout(timer); timer = null; } }
+  function arm(delay) {
+    stopTimer();
+    nextAt = performance.now() + delay;
+    timer = setTimeout(tick, delay);
+  }
+  function tick() {
+    timer = null;
+    if (!playing()) return;
+    advance();
+    var now = performance.now();
+    var d = FRAME_MS - ((now - nextAt) % FRAME_MS);   // keep cadence without catching up on missed steps
+    arm(d > 0 ? d : FRAME_MS);
+  }
+  function sync() {            // the only place that starts or stops the timer
+    if (playing()) { if (timer === null) arm(FRAME_MS); }
+    else stopTimer();
+    art.setAttribute('aria-pressed', userPaused ? 'false' : 'true');
+    cue.textContent = userPaused ? 'Play' : 'Pause';
+  }
+  document.addEventListener('visibilitychange', sync);
+  reduce.addEventListener && reduce.addEventListener('change', function (e) { if (e.matches) { userPaused = true; sync(); } });
+
+  var cueTimer;
+  art.addEventListener('click', function () {
+    userPaused = !userPaused;
+    sync();
+  });
+  art.addEventListener('pointerup', function (e) {
+    if (e.pointerType !== 'touch') return;
+    art.setAttribute('data-cue', '');
+    clearTimeout(cueTimer);
+    cueTimer = setTimeout(function () { art.removeAttribute('data-cue'); }, 1600);
+  });
+
+  /* ================= information panel ================= */
+  var bgs = {};
+  [].forEach.call(document.querySelectorAll('.bg'), function (el) { bgs[el.dataset.state] = el; });
+  var loaded = {};
+  function loadBg(state) {
+    if (loaded[state]) return loaded[state];
+    var els = [].slice.call(bgs[state].querySelectorAll('img[data-src]'));
+    loaded[state] = Promise.all(els.map(function (im) {
+      return new Promise(function (res, rej) {
+        im.onload = function () { im.removeAttribute('data-src'); res(); }; im.onerror = function () { rej(); };
+        im.src = im.dataset.src;
+      });
+    })).catch(function () { delete loaded[state]; return Promise.reject(); });
+    return loaded[state];
+  }
+  var shown = '11', token = 0;
+  function setBg(state) {
+    var t = ++token;
+    if (state === shown) return;
+    loadBg(state).then(function () {
+      if (t !== token) return;                  // late load after the selection changed: ignore
+      bgs[shown].classList.remove('is-on');
+      bgs[state].classList.add('is-on');
+      shown = state;
+      body.dataset.state = state;
+    }, function () { /* missing image: keep the current background */ });
+  }
+  function preloadPanel() {
+    if (body.dataset.preloaded) return; body.dataset.preloaded = '1';
+    var order = ['11','12','13','14','15','16','17','18','19','20'], i = 0;
+    (function next() { if (i >= order.length) return; var s = order[i++]; loadBg(s).then(function () { idle(next); }, function () { idle(next); }); })();
+  }
+  function idle(fn) { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(fn); }
+
+  var pinned = null, hovered = null, focused = null;
+  var rows = [].slice.call(document.querySelectorAll('.svc'));
+  function refresh() {
+    var s = hovered || focused || pinned || '11';
+    rows.forEach(function (r) {
+      r.classList.toggle('is-active', r.dataset.state === s);
+      r.setAttribute('aria-pressed', pinned === r.dataset.state ? 'true' : 'false');
+    });
+    setBg(s);
+  }
+  rows.forEach(function (r) {
+    r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') { hovered = r.dataset.state; refresh(); } });
+    r.addEventListener('pointerleave', function (e) { if (hovered === r.dataset.state) { hovered = null; refresh(); } });
+    r.addEventListener('focus', function () { if (r.matches(':focus-visible')) { focused = r.dataset.state; refresh(); } });
+    r.addEventListener('blur', function () { if (focused === r.dataset.state) { focused = null; refresh(); } });
+    r.addEventListener('click', function () {       // mouse, touch, Enter and Space all arrive here
+      pinned = pinned === r.dataset.state ? null : r.dataset.state;
+      if (pinned === null) { hovered = null; focused = null; }
+      refresh();
+    });
+  });
+
+  var lastFocus = null;
+  function setOpen(open) {
+    body.dataset.view = open ? 'info' : 'portfolio';
+    info.hidden = !open;
+    plus.setAttribute('aria-expanded', open ? 'true' : 'false');
+    plus.setAttribute('aria-label', open ? 'Close studio information' : 'Open studio information');
+    if (open) { preloadPanel(); loadBg('11').then(function () {}, function () {}); }
+    if (!open) { hovered = focused = pinned = null; refresh(); plus.focus({ preventScroll: true }); info.scrollTop = 0; }
+    sync();
+  }
+  plus.addEventListener('click', function () { setOpen(body.dataset.view !== 'info'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && body.dataset.view === 'info') setOpen(false); });
+
+  sync();
+})();
+
+//]]>
+</script>
+</b:if>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+<b:widget-settings>
+<b:widget-setting name='showDateHeader'>false</b:widget-setting>
+<b:widget-setting name='commentLabel'>comments</b:widget-setting>
+<b:widget-setting name='showShareButtons'>false</b:widget-setting>
+<b:widget-setting name='showCommentLink'>false</b:widget-setting>
+<b:widget-setting name='style.layout'>1x1</b:widget-setting>
+<b:widget-setting name='showAuthor'>false</b:widget-setting>
+<b:widget-setting name='showLabels'>false</b:widget-setting>
+<b:widget-setting name='showLocation'>false</b:widget-setting>
+<b:widget-setting name='showTimestamp'>false</b:widget-setting>
+<b:widget-setting name='postsPerAd'>1</b:widget-setting>
+<b:widget-setting name='showBacklinks'>false</b:widget-setting>
+<b:widget-setting name='showInlineAds'>false</b:widget-setting>
+<b:widget-setting name='showReactions'>false</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main' var='top'>
+<!-- Landing is rendered above on the homepage; this block serves every other route (posts, pages, search, archive). -->
+<b:if cond='data:view.isHomepage == false'>
+<b:loop values='data:posts' var='post'>
+<article class='post'><h2 class='post-title'><b:if cond='data:post.url'><a expr:href='data:post.url'><data:post.title/></a><b:else/><data:post.title/></b:if></h2><div class='post-body'><data:post.body/></div></article>
+</b:loop>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+</body>
+</html>
