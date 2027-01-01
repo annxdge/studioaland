@@ -232,7 +232,7 @@ body.sa-other .post-title{font-weight:400}
 
 ]]></b:skin>
 </head>
-<body expr:class='data:view.isHomepage ? &quot;sa-home&quot; : &quot;sa-other&quot;'>
+<body data-state='11' data-view='portfolio' expr:class='data:view.isHomepage ? &quot;sa-home&quot; : &quot;sa-other&quot;'>
 <b:if cond='data:view.isHomepage'>
 
 <a class="skip" href="#mood">Skip to moodboard</a>
